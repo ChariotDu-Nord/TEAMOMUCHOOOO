@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5c3e6, #b19cd9, #87ceeb);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d8d;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .heart {
+            color: #ff4d8d;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        .message-bubble {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .message-bubble:hover {
+            transform: translateY(-5px);
+        }
+        
+        .message-bubble::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: rgba(255, 255, 255, 0.9) transparent transparent;
+        }
+        
+        .letter {
+            background: rgba(255, 253, 252, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin: 30px 0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .floating-message {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 200px;
+            z-index: 100;
+            animation: float 15s infinite;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(2deg); }
+            50% { transform: translateY(10px) rotate(-2deg); }
+            75% { transform: translateY(-10px) rotate(2deg); }
+        }
+        
+        .floating-message:nth-child(odd) {
+            background: rgba(255, 236, 251, 0.95);
+        }
+        
+        button {
+            background: #ff4d8d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+        }
+        
+        button:hover {
+            background: #e0447d;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 141, 0.6);
+        }
+        
+        .hidden-message {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            animation: confetti-fall 5s linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .letter {
+                padding: 20px;
+            }
+            
+            .floating-message {
+                max-width: 150px;
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas para confeti -->
+    <canvas id="confetti-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:5; pointer-events:none;"></canvas>
+    
+    <div class="container">
+        <header>
+            <h1>¡Feliz Cumpleaños Mi Amor! <span class="heart">❤️</span></h1>
+            <p>Hoy es un día especial porque el mundo te recibió a ti</p>
+        </header>
+        
+        <div class="message-bubble">
+            <p>En este día tan especial, quería recordarte lo increíble que eres y lo afortunado que soy de tenerte en mi vida.</p>
+        </div>
+        
+        <div class="letter">
+            <p>Mi amor,</p>
+            <p>Hoy celebro no solo tu cumpleaños, sino también la maravillosa persona que eres. Cada día a tu lado es un regalo que atesoro profundamente.</p>
+            <p>Tu sonrisa ilumina mis días, tu bondad inspira lo mejor de mí y tu amor da sentido a mis sueños. Eres mi mayor alegría y mi más bonita casualidad.</p>
+            <p>Que este nuevo año de vida (16 jijiji) te traiga tantas felicidades como las que tú me regalas. Te mereces todo lo bueno que la vida puede ofrecer y más.</p>
+            <p>Con todo mi amor,</p>
+            <p style="text-align: right; margin-top: 20px;">Félix ❤️</p>
+        </div>
+        
+        <button id="surprise-btn">¡Toca para una sorpresa!</button>
+        
+        <div id="hidden-message" class="hidden-message">
+            <p>Eres la razón por la que mi corazón sonríe cada día. ¡Te amo más de lo que las palabras pueden expresar!</p>
+        </div>
+        
+        <div class="message-bubble">
+            <p>Mi vida preciosa hermosa guapa.</p>
+        </div>
+        
+        <footer>
+            <p>Hecho con ❤️ para la persona más especial en mi vida</p>
+        </footer>
+    </div>
+    
+    <!-- Mensajes flotantes -->
+    <div class="floating-message" style="top: 15%; left: 5%; animation-delay: 0s;">Eres increíble</div>
+    <div class="floating-message" style="top: 30%; right: 5%; animation-delay: 2s;">Tu sonrisa me enamora</div>
+    <div class="floating-message" style="top: 50%; left: 8%; animation-delay: 4s;">Te amo</div>
+    <div class="floating-message" style="top: 65%; right: 7%; animation-delay: 1s;">Eres mi sueño hecho realidad</div>
+    <div class="floating-message" style="top: 80%; left: 10%; animation-delay: 3s;">Feliz cumpleaños</div>
+    
+    <script>
+        // Confeti
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            let confetti = [];
+            const colors = ['#ff4d8d', '#ff9ed8', '#7ecaf6', '#7bd0c1', '#ffef75', '#c275ff'];
+            
+            // Ajustar canvas al cambiar tamaño de ventana
+            window.addEventListener('resize', function() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+            
+            // Crear confeti
+            for (let i = 0; i < 100; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * 360,
+                    spin: Math.random() * 10 - 5
+                });
+            }
+            
+            // Dibujar confeti
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confetti.forEach(conf => {
+                    ctx.beginPath();
+                    ctx.fillStyle = conf.color;
+                    ctx.rect(conf.x, conf.y, conf.size, conf.size);
+                    ctx.fill();
+                    
+                    // Actualizar posición
+                    conf.y += conf.speed;
+                    conf.x += Math.sin(conf.angle * Math.PI/180);
+                    conf.angle += conf.spin;
+                    
+                    // Reiniciar posición si sale de la pantalla
+                    if (conf.y > canvas.height) {
+                        conf.y = 0 - conf.size;
+                        conf.x = Math.random() * canvas.width;
+                    }
+                });
+                
+                requestAnimationFrame(drawConfetti);
+            }
+            
+            drawConfetti();
+            
+            // Botón de sorpresa
+            document.getElementById('surprise-btn').addEventListener('click', function() {
+                const hiddenMessage = document.getElementById('hidden-message');
+                hiddenMessage.style.display = 'block';
+                
+                // Efecto de confeti adicional al hacer clic
+                for (let i = 0; i < 50; i++) {
+                    confetti.push({
+                        x: Math.random() * canvas.width,
+                        y: 0,
+                        size: Math.random() * 10 + 5,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        speed: Math.random() * 3 + 2,
+                        angle: Math.random() * 360,
+                        spin: Math.random() * 10 - 5
+                    });
+                }
+                
+                // Cambiar texto del botón
+                this.textContent = '¡Más sorpresas!';
+            });
+            
+            // Hacer los mensajes flotantes arrastrables en dispositivos táctiles
+            const floatingMessages = document.querySelectorAll('.floating-message');
+            floatingMessages.forEach(message => {
+                let isDragging = false;
+                let startX, startY, initialX, initialY;
+                
+                message.addEventListener('mousedown', dragStart);
+                message.addEventListener('touchstart', dragStart);
+                
+                function dragStart(e) {
+                    if (e.type === 'touchstart') {
+                        e.preventDefault();
+                        startX = e.touches[0].clientX;
+                        startY = e.touches[0].clientY;
+                    } else {
+                        startX = e.clientX;
+                        startY = e.clientY;
+                    }
+                    
+                    initialX = parseInt(getComputedStyle(message).left, 10) || 0;
+                    initialY = parseInt(getComputedStyle(message).top, 10) || 0;
+                    
+                    isDragging = true;
+                    
+                    document.addEventListener('mousemove', drag);
+                    document.addEventListener('touchmove', drag);
+                    document.addEventListener('mouseup', dragEnd);
+                    document.addEventListener('touchend', dragEnd);
+                }
+                
+                function drag(e) {
+                    if (!isDragging) return;
+                    
+                    let currentX, currentY;
+                    
+                    if (e.type === 'touchmove') {
+                        currentX = e.touches[0].clientX;
+                        currentY = e.touches[0].clientY;
+                    } else {
+                        currentX = e.clientX;
+                        currentY = e.clientY;
+                    }
+                    
+                    const dx = currentX - startX;
+                    const dy = currentY - startY;
+                    
+                    message.style.left = `${initialX + dx}px`;
+                    message.style.top = `${initialY + dy}px`;
+                }
+                
+                function dragEnd() {
+                    isDragging = false;
+                    document.removeEventListener('mousemove', drag);
+                    document.removeEventListener('touchmove', drag);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
